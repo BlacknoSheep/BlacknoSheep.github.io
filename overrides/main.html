@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block scripts %}
+  {% if page and page.content and 'class="mermaid"' in page.content %}
+    {# Load the local bundle before Material so its diagram renderer stays offline. #}
+    <script src="{{ 'assets/vendor/mermaid/mermaid.min.js' | url }}"></script>
+  {% endif %}
+  {{ super() }}
+{% endblock %}

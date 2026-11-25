@@ -1,0 +1,75 @@
+site_name: 黑羊的仓库
+site_description: 一些记录
+site_url: !ENV [SITE_URL, '']
+use_directory_urls: false
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: zh
+  font: false
+  features:
+    - navigation.indexes
+    - navigation.path
+    - navigation.footer
+    - content.code.copy
+  palette:
+    - scheme: default
+      toggle:
+        icon: material/weather-night
+        name: 切换到深色模式
+    - scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: 切换到浅色模式
+
+plugins:
+  - search:
+      lang: en
+      # Keep English tokens searchable as written alongside jieba's Chinese segments.
+      pipeline: []
+
+exclude_docs: |
+  **/assets/**/*.md
+
+hooks:
+  - scripts/generate_indexes.py
+
+validation:
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: warn
+    unrecognized_links: warn
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      slugify: !!python/name:markdown.extensions.toc.slugify_unicode
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+extra_css:
+  - assets/vendor/katex/katex.min.css
+  - assets/stylesheets/extra.css
+
+extra_javascript:
+  - assets/vendor/katex/katex.min.js
+  - assets/javascripts/math.js
