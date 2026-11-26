@@ -36,16 +36,6 @@ def display_title(file, fallback, parser):
     )
 
 
-def listing(heading, entries, parent):
-    if not entries:
-        return ""
-    links = [
-        f"- [{title.translate(MARKDOWN_TEXT)}]({quote(relpath(path, parent))})"
-        for title, path in entries
-    ]
-    return f"\n\n## {heading}\n\n" + "\n".join(links) + "\n"
-
-
 def on_files(files, config):
     collections = defaultdict(Collection, {ROOT: Collection()})
     titles = {}
@@ -80,24 +70,24 @@ def on_files(files, config):
             files.append(index)
             titles[index.src_uri] = title
 
-        child_links = []
+        links = []
         nav = [{escape(titles[index.src_uri]): index.src_uri}]
         for child in sorted(group.children):
             child_title, child_index, child_nav = build_group(child)
-            child_links.append((child_title, child_index))
+            links.append((child_title, child_index))
             nav.append({escape(child_title): child_nav})
 
-        article_links = []
         for article in sorted(group.articles, key=lambda item: item.src_uri):
             title = titles[article.src_uri]
-            article_links.append((title, article.src_uri))
+            links.append((title, article.src_uri))
             nav.append({escape(title): article.src_uri})
 
-        extra = listing("合集" if path == ROOT else "子合集", child_links, path)
-        extra += listing("文章", article_links, path)
-        if extra:
+        if links:
             # Only update the File object for this build; the source stays untouched.
-            index.content_string += extra
+            index.content_string += "\n\n" + "".join(
+                f"- [{title.translate(MARKDOWN_TEXT)}]({quote(relpath(target, path))})\n"
+                for title, target in links
+            )
         return titles[index.src_uri], index.src_uri, nav
 
     _, _, config.nav = build_group(ROOT)
