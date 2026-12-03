@@ -34,6 +34,7 @@ exclude_docs: |
 
 hooks:
   - scripts/generate_indexes.py
+  - scripts/bilibili_links.py
 
 validation:
   links:
